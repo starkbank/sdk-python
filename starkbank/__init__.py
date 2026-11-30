@@ -103,6 +103,9 @@ from .paymentpreview.__paymentpreview import PaymentPreview
 from . import paymentrequest
 from .paymentrequest.__paymentrequest import PaymentRequest
 
+from . import costcenter
+from .costcenter.__costcenter import CostCenter
+
 from . import invoice
 from .invoice.__invoice import Invoice
 
