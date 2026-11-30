@@ -45,6 +45,7 @@ is as easy as sending a text message to your client!
     - [VerifiedAccounts](#create-verifiedaccounts): Confirm that a bank account or Pix key belongs to a tax ID
     - [VerifiedTransfers](#create-verifiedtransfers): Transfer to a previously verified account
     - [PaymentPreviews](#preview-payment-information-before-executing-the-payment): Preview all sorts of payments
+    - [CostCenters](#create-a-costcenter): Manage the cost centers that approve your payment requests
     - [PaymentRequest](#create-payment-requests-to-be-approved-by-authorized-people-in-a-cost-center): Request a payment approval to a cost center
     - [CorporateHolders](#create-corporateholders): Manage cardholders
     - [CorporateCards](#create-corporatecards): Create virtual and/or physical cards
@@ -2026,6 +2027,108 @@ for preview in previews:
 
 **Note**: Instead of using PaymentPreview objects, you can also pass each request element in dictionary format
 
+
+## Create a CostCenter
+
+CostCenters group your payment requests. Each one defines who can view and create requests in it,
+the approval rules every request must satisfy before it is paid and an optional policy restricting
+which payment types and receivers are allowed.
+Approving, denying and scheduling payment requests is done exclusively in our website.
+
+```python
+import starkbank
+
+center = starkbank.costcenter.create(
+    name="#marketing",
+    self_approval=False,
+    users=[
+        starkbank.costcenter.User(
+            id="5656565656565656",
+            type="member",
+            permissions=["view", "request", "schedule"]
+        ),
+        starkbank.costcenter.User(
+            id="4545454545454545",
+            type="member",
+            permissions=["view"]
+        ),
+    ],
+    rules=[
+        starkbank.costcenter.Rule(
+            name="Default",
+            amount_trigger=1,
+            approvals_required=1,
+            eligibles=[
+                starkbank.costcenter.Eligible(id="4545454545454545", type="member")
+            ]
+        ),
+    ],
+    policy=starkbank.costcenter.Policy(
+        payment_types=["transfer", "brcode-payment"],
+        allowed_tax_ids=["20.018.183/0001-80"]
+    )
+)
+
+print(center)
+```
+
+**Note**: At least one rule must have an amount_trigger of 1 cent, so that every request activates at least one rule.
+
+**Note**: Instead of using costcenter.User, costcenter.Rule, costcenter.Eligible and costcenter.Policy objects, you can also pass each element in dictionary format
+
+## Query CostCenters
+
+You can search for cost centers by name, ids or both.
+Search matches may be spread across pages, so avoid the limit parameter when searching:
+
+```python
+import starkbank
+
+centers = starkbank.costcenter.query(search="#marketing")
+
+for center in centers:
+    print(center)
+```
+
+## Get a CostCenter
+
+You can get a single cost center by its id:
+
+```python
+import starkbank
+
+center = starkbank.costcenter.get("5155165527080960", expand=["emailBoxes"])
+
+print(center)
+```
+
+## Update a CostCenter
+
+You can update a cost center by its id. The parameters you do not send are kept unchanged,
+but users and rules replace the whole list and a partial policy clears the restrictions it leaves out:
+
+```python
+import starkbank
+
+center = starkbank.costcenter.update(
+    "5155165527080960",
+    policy=starkbank.costcenter.Policy(payment_types=["transfer", "boleto-payment"])
+)
+
+print(center)
+```
+
+## Delete a CostCenter
+
+You can delete a cost center by its id. Its pending payment requests are not canceled, so resolve them first:
+
+```python
+import starkbank
+
+center = starkbank.costcenter.delete("5155165527080960")
+
+print(center)
+```
 
 ## Create payment requests to be approved by authorized people in a cost center 
 
