@@ -2871,9 +2871,10 @@ import starkbank
 
 response = listen()  # this is the method you made to get the events posted to your webhook endpoint
 
+headers = {key.lower(): value for key, value in response.headers.items()}
 event = starkbank.event.parse(
     content=response.data.decode("utf-8"),
-    signature=response.headers["Digital-Signature"],
+    signature=headers["digital-signature"],
 )
 
 if event.subscription == "transfer":
