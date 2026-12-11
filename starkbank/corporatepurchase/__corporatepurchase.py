@@ -169,7 +169,7 @@ def parse(content, signature, user=None):
     If the authorization request is not answered within 2 seconds or is not answered with an HTTP status code 200 the CorporatePurchase will go through the pre-configured stand-in validation.
     ## Parameters (required):
     - content [string]: response content from request received at user endpoint (not parsed)
-    - signature [string]: base-64 digital signature received at response header "Digital-Signature"
+    - signature [string]: base-64 digital signature received at response header "digital-signature"
     ## Parameters (optional):
     - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkbank.user was set before function call
     ## Return:

@@ -158,7 +158,7 @@ def parse(content, signature, user=None):
     starkbank.error.InvalidSignatureError will be raised.
     ## Parameters (required):
     - content [string]: response content from request received at user endpoint (not parsed)
-    - signature [string]: base-64 digital signature received at response header "Digital-Signature"
+    - signature [string]: base-64 digital signature received at response header "digital-signature"
     ## Parameters (optional):
     - user [Organization/Project object, default None]: Organization or Project object. Not necessary if starkbank.user was set before function call
     ## Return:
