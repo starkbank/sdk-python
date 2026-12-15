@@ -1312,8 +1312,8 @@ print(log)
 
 ## Query boleto customers
 
-Each payer tax ID has one BoletoCustomer in your workspace. Each new boleto for that tax ID updates the customer's
-name and address. You can search for customers using filters:
+The BoletoCustomer is the payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID
+and updated with the name and address of the next boletos issued to it. You can search for customers using filters:
 
 ```python
 import starkbank

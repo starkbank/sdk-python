@@ -9,8 +9,8 @@ class BoletoLink(Resource):
     Calling create again for the same customer returns the same link.
     The link never expires and cannot be revoked: send it only to the payer.
     ## Attributes (return-only):
-    - id [string]: unique id of the link. ex: "0123456789abcdef0123456789abcdef"
-    - url [string]: payer page URL. ex: "https://boleto.starkbank.com/boletolink/0123456789abcdef0123456789abcdef"
+    - id [string]: unique id of the link. ex: "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+    - url [string]: payer page URL. ex: "https://my-workspace.sandbox.starkbank.com/boletolink/0a1b2c3d4e5f60718293a4b5c6d7e8f9"
     """
 
     def __init__(self, id=None, url=None):

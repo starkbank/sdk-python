@@ -5,8 +5,8 @@ from ..utils import rest
 
 class BoletoCustomer(Resource):
     """# BoletoCustomer object
-    The BoletoCustomer object represents the payer of your boletos. There is one BoletoCustomer per tax ID in
-    your workspace: each new boleto for that tax ID updates the customer's name and address.
+    The BoletoCustomer object represents the payer of your boletos. A BoletoCustomer is created with the first
+    boleto issued to a tax ID and updated with the name and address of the next boletos issued to it.
     Use its id to create a BoletoLink, the page where the payer sees all of their boletos.
     ## Attributes (return-only):
     - id [string]: unique id of the customer. ex: "5656565656565656"
@@ -16,9 +16,10 @@ class BoletoCustomer(Resource):
     - phone [string]: customer phone, None if unknown. ex: "+5511999999999"
     - tags [list of strings]: list of strings for tagging. ex: ["travel", "food"]
     - address [dictionary of strings]: customer address with the keys streetLine1, streetLine2, district, city, zipCode and stateCode
+    - charge_count [dictionary of integers]: number of boletos of this customer. Keys: "pending" and "overdue". ex: {"pending": 2, "overdue": 1}
     """
 
-    def __init__(self, id=None, name=None, tax_id=None, email=None, phone=None, tags=None, address=None):
+    def __init__(self, id=None, name=None, tax_id=None, email=None, phone=None, tags=None, address=None, charge_count=None):
         Resource.__init__(self, id=id)
 
         self.name = name
@@ -27,6 +28,7 @@ class BoletoCustomer(Resource):
         self.phone = phone
         self.tags = tags
         self.address = address
+        self.charge_count = charge_count
 
 
 _resource = {"class": BoletoCustomer, "name": "BoletoCustomer"}

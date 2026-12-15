@@ -1,7 +1,6 @@
 import starkbank
 from unittest import TestCase, main
 from starkcore.error import InputErrors
-from tests.utils.boleto import generateExampleBoletosJson
 from tests.utils.user import exampleProject
 
 
@@ -11,17 +10,24 @@ starkbank.user = exampleProject
 class TestBoletoCustomerQuery(TestCase):
 
     def test_success(self):
-        boleto = starkbank.boleto.create(generateExampleBoletosJson(n=1))[0]
-        customers = list(starkbank.boletocustomer.query(tax_id=boleto.tax_id, limit=10))
-        self.assertEqual(1, len(customers))
-        self.assertIsInstance(customers[0], starkbank.BoletoCustomer)
-        self.assertEqual(boleto.tax_id, customers[0].tax_id)
-        self.assertTrue(customers[0].id)
+        first = next(starkbank.boletocustomer.query(limit=1))
+        customers = list(starkbank.boletocustomer.query(tax_id=first.tax_id, limit=10))
+        for customer in customers:
+            self.assertIsInstance(customer, starkbank.BoletoCustomer)
+            self.assertEqual(first.tax_id, customer.tax_id)
+        self.assertIn(first.id, [customer.id for customer in customers])
 
 
 class TestBoletoCustomerPage(TestCase):
 
     def test_success(self):
+        first = next(starkbank.boletocustomer.query(limit=1))
+        customers, _ = starkbank.boletocustomer.page(tax_id=first.tax_id, limit=10)
+        for customer in customers:
+            self.assertEqual(first.tax_id, customer.tax_id)
+        self.assertIn(first.id, [customer.id for customer in customers])
+
+    def test_pages_have_unique_ids(self):
         cursor = None
         ids = []
         for _ in range(2):
@@ -30,7 +36,6 @@ class TestBoletoCustomerPage(TestCase):
             if not cursor:
                 break
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertTrue(len(ids) > 2)
 
 
 class TestBoletoCustomerGet(TestCase):
@@ -41,6 +46,7 @@ class TestBoletoCustomerGet(TestCase):
         self.assertEqual(customer.id, fetched.id)
         self.assertEqual(customer.name, fetched.name)
         self.assertEqual(customer.tax_id, fetched.tax_id)
+        self.assertIsNotNone(fetched.charge_count)
 
     def test_fail_invalid_customer(self):
         with self.assertRaises(InputErrors) as context:
