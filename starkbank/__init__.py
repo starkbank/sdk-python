@@ -28,6 +28,12 @@ from .institution.__institution import Institution
 from . import boletoholmes
 from .boletoholmes.__boletoholmes import BoletoHolmes
 
+from . import boletocustomer
+from .boletocustomer.__boletocustomer import BoletoCustomer
+
+from . import boletolink
+from .boletolink.__boletolink import BoletoLink
+
 from . import brcodepayment
 from .brcodepayment.__brcodepayment import BrcodePayment
 
