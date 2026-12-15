@@ -37,6 +37,8 @@ is as easy as sending a text message to your client!
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
+    - [BoletoCustomers](#query-boleto-customers): Payers of your boletos
+    - [BoletoLinks](#create-a-boleto-link): Page where a payer sees all of their boletos
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
     - [BoletoPayments](#pay-a-boleto): Pay Boletos
     - [UtilityPayments](#create-utility-payments): Pay Utility bills (water, light, etc.)
@@ -1306,6 +1308,54 @@ import starkbank
 log = starkbank.boletoholmes.log.get("5155165527080960")
 
 print(log)
+```
+
+## Query boleto customers
+
+Each payer tax ID has one BoletoCustomer in your workspace. Each new boleto for that tax ID updates the customer's
+name and address. You can search for customers using filters:
+
+```python
+import starkbank
+
+customers = starkbank.boletocustomer.query(
+    tax_id="012.345.678-90",
+    limit=10,
+)
+
+for customer in customers:
+    print(customer)
+```
+
+## Get a boleto customer
+
+To get a single customer by its id, run:
+
+```python
+import starkbank
+
+customer = starkbank.boletocustomer.get("5656565656565656")
+
+print(customer)
+```
+
+## Create a boleto link
+
+A BoletoLink is the page where a payer sees every boleto issued to them. Create it with the id of a BoletoCustomer
+and send the resulting url to the payer. Calling it again for the same customer returns the same link.
+If you pass emails, Stark Bank sends the link to each address on every call.
+
+**Note**: the link shows every boleto of that payer, never expires and cannot be revoked. Send it only to the payer.
+
+```python
+import starkbank
+
+link = starkbank.boletolink.create(
+    customer_id="5656565656565656",
+    emails=["tony@starkindustries.com"],
+)
+
+print(link)
 ```
 
 ## Pay a BR Code

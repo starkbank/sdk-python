@@ -15,6 +15,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ## [Unreleased]
 ### Added
 - PublicKey resource with query and page methods
+- BoletoCustomer resource with get, query and page methods
+- BoletoLink resource with create method
 ### Changed
 - starkcore to v0.10.0, which verifies signatures against every Stark public key the API lists (up to 10), not only the newest
 
