@@ -34,6 +34,7 @@ commands=(
     "{ python -m unittest tests.sdk.testBoletoHolmes; }"
     "{ python -m unittest tests.sdk.testBoletoHolmesLog; }"
     "{ python -m unittest tests.sdk.testEvent; }"
+    "{ python -m unittest tests.sdk.test_cost_center; }"
     "{ python -m unittest tests.sdk.testPaymentRequest; }"
     "{ python -m unittest tests.sdk.testTransaction; }"
     "{ python -m unittest tests.sdk.testTransfer; }"
