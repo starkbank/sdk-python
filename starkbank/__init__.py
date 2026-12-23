@@ -148,5 +148,8 @@ from .splitprofile.__splitprofile import SplitProfile
 from . import publickey
 from .publickey.__publickey import PublicKey
 
+from . import fixedinvestment
+from .fixedinvestment.__fixedinvestment import FixedInvestment
+
 from . import request
 
